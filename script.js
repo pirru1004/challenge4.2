@@ -99,8 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (hlSpan) {
         clearAllHighlights();
         hlSpan.classList.add(`active-${wNum}`);
-        // Smooth scroll abstract into view if off-screen
-        hlSpan.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        // No scrollIntoView here — just highlight in place
       }
     });
 
