@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Adversarial Review Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="scanline"></div>
+
+    <header>
+        <div class="glitch-wrapper">
+            <h1 class="glitch" data-text="AI ADVERSARIAL PEER REVIEW">AI ADVERSARIAL PEER REVIEW</h1>
+        </div>
+        <p class="subtitle">System Status: <span class="status-active">Analyzing Document</span> | Protocol: Reviewer_2</p>
+    </header>
+
+    <main class="dashboard">
+        <!-- Original Abstract Panel -->
+        <section class="panel left-panel">
+            <div class="panel-header">
+                <h2>[DOCUMENT_INPUT]</h2>
+                <div class="panel-meta">
+                    <span>ID: arXiv:2309.05566</span>
+                    <span>TITLE: Carbon-bearing Molecules in a Possible Hycean Atmosphere</span>
+                </div>
+            </div>
+            <div class="panel-body abstract-text">
+                <p>We present JWST transmission spectroscopy of the temperate sub-Neptune exoplanet K2-18 b, which has been proposed to be a Hycean world. The spectrum covers the 0.9–5.2 μm wavelength range, revealing strong detections of methane (CH4) and carbon dioxide (CO2). <span class="highlight-target" data-target="weakness-1">The retrieved CH4 and CO2 abundances are consistent with a carbon-rich atmosphere and point to the presence of an underlying water ocean.</span> <span class="highlight-target" data-target="weakness-3">We find no significant detection of water vapor, ammonia, or carbon monoxide. The absence of ammonia is consistent with the hypothesis of a Hycean world, where the high solubility of NH3 in water causes its depletion in the atmosphere.</span> <span class="highlight-target" data-target="weakness-2">Furthermore, we report a possible detection of dimethyl sulfide (DMS), an atmospheric biomarker.</span> These observations provide an unprecedented view into the atmospheric composition of a habitable-zone sub-Neptune and are consistent with K2-18 b being a Hycean exoplanet. We emphasize the need for further observations to confirm the presence of DMS and better constrain the atmospheric properties.</p>
+            </div>
+        </section>
+
+        <!-- Adversarial Review Panel -->
+        <section class="panel right-panel">
+            <div class="panel-header alert-header">
+                <h2>[REVIEWER_2_RESPONSE]</h2>
+                <div class="panel-meta">
+                    <span class="warning-text">WARNING: 3 CRITICAL FLAWS DETECTED</span>
+                </div>
+            </div>
+            <div class="panel-body review-content" id="review-container">
+                <!-- Content will be typed out by JS -->
+                <div class="review-item hidden" data-trigger="weakness-1">
+                    <h3>[01] METHODOLOGICAL WEAKNESS: 1D vs 3D Modelling</h3>
+                    <p>The analysis relies heavily on 1-dimensional atmospheric retrievals. Temperate sub-Neptunes exhibit significant day-night temperature gradients and 3D circulation patterns that 1D models fail to capture. This omission potentially biases the retrieved molecular abundances and thermal profiles, rendering the "carbon-rich" conclusion premature without 3D General Circulation Model (GCM) validation.</p>
+                    <div class="suggestion"><strong>SUGGESTION:</strong> Implement 3D GCM simulations coupled with photochemistry to validate whether the 1D retrieved abundances are physically plausible under realistic atmospheric dynamics.</div>
+                </div>
+
+                <div class="review-item hidden" data-trigger="weakness-2">
+                    <h3>[02] LOGICAL GAP: Over-interpreting DMS Signal</h3>
+                    <p>The abstract states a "possible detection" of dimethyl sulfide (DMS) and immediately frames it as an "atmospheric biomarker." This is a severe logical leap. The signal-to-noise ratio (SNR) for the purported DMS feature is marginal, and invoking biological origins before exhausting all abiotic photochemical production pathways in a hydrogen-rich environment is scientifically irresponsible.</p>
+                    <div class="suggestion"><strong>SUGGESTION:</strong> Remove the term "biomarker" from the abstract. Conduct a rigorous abiotic photochemical pathway analysis for DMS and require a >5-sigma detection threshold before suggesting biological origins.</div>
+                </div>
+
+                <div class="review-item hidden" data-trigger="weakness-3">
+                    <h3>[03] MISSING CITATIONS & CONTEXT: The Hycean Assumption</h3>
+                    <p>The absence of ammonia ($NH_3$) is used as strong evidence for a global water ocean (Hycean world) due to solubility. However, the authors omit recent literature demonstrating that photochemical destruction of $NH_3$ in the upper atmosphere, or interior models with different core mass fractions, can equally explain this absence without requiring a surface ocean.</p>
+                    <div class="suggestion"><strong>SUGGESTION:</strong> Cite alternative explanations for $NH_3$ depletion (e.g., photolysis rates from recent 2022/2023 papers) and temper the conclusion from "point to the presence of an underlying water ocean" to "is consistent with, but does not uniquely require, a water ocean."</div>
+                </div>
+
+                <div class="review-summary hidden">
+                    <h3>>> FINAL VERDICT</h3>
+                    <p>The detection of CH4 and CO2 via JWST is impressive, but the abstract's conclusions regarding a "Hycean" world and "biomarkers" are overstated and methodologically fragile. **Major revisions required.**</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
